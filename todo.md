@@ -1,0 +1,37 @@
+# Module 9.5 Lite Frontend Todo
+
+- [x] Review `EngineeringBestPractices.md`
+- [x] Inspect `OptimizedResume` frontend/backend stack for local-app guidance
+- [x] Create `spec.md`
+- [x] Create `todo.md`
+- [x] Add a tiny FastAPI app for the lite pricing UI
+- [x] Add static frontend assets for structured and natural-language pricing input
+- [x] Wire the UI backend to `PricingAgentService`
+- [x] Add example payload endpoints for manual testing
+- [x] Add focused API tests for the local UI server
+- [x] Run the focused tests
+- [x] Run any broader regression checks needed
+- [x] Update `README.md` with run instructions for the lite frontend
+- [x] Add a focused regression test proving structured 24-month requests return a 24-month final term package
+- [x] Implement the minimal structured-frontend term-lock fix without changing natural-language behavior
+- [x] Re-run focused UI tests and a broader regression pass
+- [x] Add focused tests proving the frontend selects live provider-backed services when explicit live paths are requested
+- [x] Implement the minimal UI backend service-factory change for live optimization and live multi-hop requests
+- [x] Re-run focused frontend tests and a broader regression pass
+- [x] Investigate Module 8 live multi-hop token usage and identify the oversized prompt source
+- [x] Revert the Module 8 prompt-thinning experiment
+- [x] Re-run focused Module 8 tests after the rollback
+- [x] Add streaming config support for long-running live LLM calls without fixed application timeouts
+- [x] Add a minimal Module 8 streaming event model and provider/service path
+- [x] Add a POST streaming endpoint for lite-frontend creative multi-hop runs
+- [x] Update the frontend to consume streamed progress and final result events
+- [x] Add focused tests for provider/service streaming behavior and UI streaming consumption
+- [x] Re-run focused streaming tests and broader regression checks
+- [x] Add focused regressions for mid-stream provider failure and missing-terminal-event behavior
+- [x] Harden streaming provider and Module 8 service to normalize mid-stream exceptions into clean fallback events
+- [x] Harden the SSE route and frontend to avoid silent termination when a stream ends without a terminal result
+- [x] Re-run focused streaming tests and broader regression checks after the hardening pass
+- [x] Add an embedding-backed comparable retrieval layer that keeps product family and region as the first hard filters
+- [x] Keep the downstream deterministic pricing engine unchanged while routing comparable selection through the new retriever
+- [x] Add offline coverage for the new retriever behavior and refresh recommendation snapshots tied to the old matcher
+- [x] Re-run focused pricing/commercial regressions and a broader offline test pass after the retrieval migration

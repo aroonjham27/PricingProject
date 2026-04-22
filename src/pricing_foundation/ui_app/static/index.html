@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing Foundation Manual Runner</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Pricing Foundation</p>
+          <h1>Manual pricing-agent runner for structured and natural-language checks.</h1>
+          <p class="hero__lead">
+            Use the existing Module 9 orchestration stack in a browser without inventing new pricing logic. This UI is
+            intentionally lightweight and local-first.
+          </p>
+        </div>
+        <div class="hero__panel">
+          <p class="eyebrow">Execution Shape</p>
+          <ul class="compact-list">
+            <li>Structured request mode</li>
+            <li>Natural-language request mode</li>
+            <li>Live/manual routing visibility</li>
+            <li>Reliability, escalation, and summary output</li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel--input">
+          <div class="section-head">
+            <p class="eyebrow">Input</p>
+            <h2>Submit a pricing-agent request</h2>
+          </div>
+
+          <div class="mode-toggle" role="tablist" aria-label="Request mode">
+            <button id="structuredModeButton" class="mode-toggle__button is-active" type="button">Structured</button>
+            <button id="nlModeButton" class="mode-toggle__button" type="button">Natural language</button>
+          </div>
+
+          <div class="example-row">
+            <button id="loadStructuredExample" class="secondary-button" type="button">Load structured example</button>
+            <button id="loadCreativeExample" class="secondary-button" type="button">Load creative example</button>
+            <button id="loadInsufficientExample" class="secondary-button" type="button">Load insufficient example</button>
+          </div>
+
+          <form id="structuredForm" class="form-grid">
+            <label>
+              Customer segment
+              <select name="customer_segment">
+                <option value="smb">SMB</option>
+                <option value="mid_market">Mid-market</option>
+                <option value="enterprise">Enterprise</option>
+                <option value="strategic">Strategic</option>
+              </select>
+            </label>
+            <label>
+              Region
+              <select name="region">
+                <option value="NA">NA</option>
+                <option value="EMEA">EMEA</option>
+                <option value="APAC">APAC</option>
+                <option value="LATAM">LATAM</option>
+              </select>
+            </label>
+            <label>
+              Lifecycle
+              <select name="lifecycle_type">
+                <option value="net_new">Net new</option>
+                <option value="renewal">Renewal</option>
+                <option value="expansion">Expansion</option>
+              </select>
+            </label>
+            <label>
+              Contract length (months)
+              <input type="number" min="1" name="contract_length_months" value="12" />
+            </label>
+            <label>
+              Product bundle
+              <select name="product_bundle">
+                <option value="single_product">Single product</option>
+                <option value="bundle">Bundle</option>
+              </select>
+            </label>
+            <label>
+              Product family
+              <input type="text" name="product_family" value="visibility" />
+            </label>
+            <label>
+              Support tier
+              <select name="support_tier">
+                <option value="standard">Standard</option>
+                <option value="premium">Premium</option>
+                <option value="enterprise">Enterprise</option>
+              </select>
+            </label>
+            <label>
+              Implementation complexity
+              <select name="implementation_complexity">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+            <label>
+              Annual transactions
+              <input type="number" min="0" name="annual_transactions" value="180000" />
+            </label>
+            <label>
+              User count
+              <input type="number" min="0" name="user_count" value="85" />
+            </label>
+            <label>
+              Competitor present
+              <select name="competitor_present">
+                <option value="false">No</option>
+                <option value="true">Yes</option>
+              </select>
+            </label>
+            <label>
+              Competitor name
+              <input type="text" name="competitor_name" />
+            </label>
+
+            <div class="form-grid__span checkbox-row">
+              <label class="checkbox">
+                <input type="checkbox" name="live_optimization_requested" />
+                <span>Request live optimization path</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="creative_pricing_requested" />
+                <span>Request creative / multi-hop pricing</span>
+              </label>
+            </div>
+
+            <div class="form-grid__span">
+              <button class="primary-button" type="submit">Run structured request</button>
+            </div>
+          </form>
+
+          <form id="nlForm" class="nl-form is-hidden">
+            <label>
+              Natural-language request
+              <textarea
+                id="naturalLanguageInput"
+                rows="10"
+                placeholder="Describe the deal in plain language. Missing critical facts will remain missing."
+              ></textarea>
+            </label>
+            <button class="primary-button" type="submit">Run natural-language request</button>
+          </form>
+
+          <p id="statusText" class="status-text" aria-live="polite"></p>
+        </section>
+
+        <section class="panel panel--results">
+          <div class="section-head">
+            <p class="eyebrow">Results</p>
+            <h2>Recommendation output</h2>
+          </div>
+
+          <div id="summaryPanel" class="summary-panel">
+            <p class="subtle">Run a request to inspect routing, reliability, recommendation output, and any missing-information guidance.</p>
+          </div>
+
+          <div class="results-grid">
+            <article class="result-card">
+              <p class="eyebrow">Topline</p>
+              <div id="toplineResult" class="result-card__body"></div>
+            </article>
+            <article class="result-card">
+              <p class="eyebrow">Recommendation</p>
+              <div id="recommendationResult" class="result-card__body"></div>
+            </article>
+            <article class="result-card">
+              <p class="eyebrow">Missing Information</p>
+              <div id="missingInfoResult" class="result-card__body"></div>
+            </article>
+            <article class="result-card">
+              <p class="eyebrow">Trace</p>
+              <div id="traceResult" class="result-card__body"></div>
+            </article>
+            <article class="result-card result-card--wide">
+              <p class="eyebrow">Top Comparables</p>
+              <div id="comparablesResult" class="result-card__body"></div>
+            </article>
+          </div>
+
+          <details class="raw-panel">
+            <summary>Raw JSON result</summary>
+            <pre id="rawJsonOutput"></pre>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+  </html>

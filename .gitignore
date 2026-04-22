@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+.tmp/
+.env
+.env.local
+*.pyc
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+build/
+dist/
+data/candidate/
+data/reports/
+pytest-cache-files-*/
+*.egg-info/
